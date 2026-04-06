@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.venv/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+
+# uv
+.python-version
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+
+# Docker
+docker-compose.override.yml
