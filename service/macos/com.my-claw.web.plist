@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.my-claw.web</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/connorcouetil/repos/my-claw</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/connorcouetil/repos/my-claw/run.sh</string>
+        <string>/Users/connorcouetil/.local/bin/uv</string>
+        <string>run</string>
+        <string>uvicorn</string>
+        <string>my_claw.asgi:application</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+    </array>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/connorcouetil/repos/my-claw/logs/web.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/connorcouetil/repos/my-claw/logs/web.err</string>
+</dict>
+</plist>

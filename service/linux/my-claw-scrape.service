@@ -1,0 +1,9 @@
+[Unit]
+Description=my-claw event scraper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/my-claw
+ExecStart=/opt/my-claw/run.sh uv run python manage.py scrape_events

@@ -1,0 +1,27 @@
+(version 1)
+(deny default)
+
+;; Allow read/write to the project directory
+(allow file-read* (subpath "/Users/connorcouetil/repos/my-claw"))
+(allow file-write* (subpath "/Users/connorcouetil/repos/my-claw"))
+
+;; Allow read access to Python/uv and system libraries
+(allow file-read* (subpath "/Users/connorcouetil/.local"))
+(allow file-read* (subpath "/usr"))
+(allow file-read* (subpath "/Library"))
+(allow file-read* (subpath "/System"))
+(allow file-read* (literal "/dev/urandom"))
+(allow file-read* (literal "/dev/null"))
+(allow file-write* (literal "/dev/null"))
+
+;; Allow process execution (Python, uv)
+(allow process-exec)
+(allow process-fork)
+
+;; Network: outbound to scrape target + local web serving
+(allow network-outbound)
+(allow network-inbound (local tcp "localhost:8000"))
+
+;; System calls needed by Python
+(allow sysctl-read)
+(allow mach-lookup)

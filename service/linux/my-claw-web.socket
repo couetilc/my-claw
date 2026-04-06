@@ -1,0 +1,9 @@
+[Unit]
+Description=my-claw web socket
+
+[Socket]
+ListenStream=8000
+Accept=false
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,71 @@
+{% extends "events/base.html" %}
+{% block title %}Stats — my-claw{% endblock %}
+{% block content %}
+<h1>System Stats</h1>
+
+<div style="margin-bottom: 2rem;">
+    <div class="stat-box">
+        <div class="value">{{ scrape_count_7d }}</div>
+        <div class="label">Scrapes (7d)</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{% if scrape_avg_ms %}{{ scrape_avg_ms|floatformat:0 }}ms{% else %}—{% endif %}</div>
+        <div class="label">Avg Scrape Duration</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ request_count_7d }}</div>
+        <div class="label">Requests (7d)</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{% if request_avg_ms %}{{ request_avg_ms|floatformat:0 }}ms{% else %}—{% endif %}</div>
+        <div class="label">Avg Request Duration</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ request_errors_7d }}</div>
+        <div class="label">Errors (7d)</div>
+    </div>
+</div>
+
+<h2>Recent Scrape Runs</h2>
+<table>
+    <thead>
+        <tr><th>Time</th><th>Status</th><th>Duration</th><th>Found</th><th>Created</th><th>Updated</th><th>Unchanged</th></tr>
+    </thead>
+    <tbody>
+    {% for s in recent_scrapes %}
+    <tr>
+        <td>{{ s.started_at|date:"M d H:i" }}</td>
+        <td class="status-{{ s.status }}">{{ s.status }}</td>
+        <td>{{ s.duration_ms }}ms</td>
+        <td>{{ s.tags.found|default:"—" }}</td>
+        <td>{{ s.tags.created|default:"—" }}</td>
+        <td>{{ s.tags.updated|default:"—" }}</td>
+        <td>{{ s.tags.unchanged|default:"—" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No scrape runs yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Recent Processes</h2>
+<table>
+    <thead>
+        <tr><th>Time</th><th>Mode</th><th>PID</th><th>Init</th><th>Cold Start</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for p in recent_processes %}
+    <tr>
+        <td>{{ p.started_at|date:"M d H:i" }}</td>
+        <td>{{ p.tags.mode|default:"—" }}</td>
+        <td>{{ p.pid }}</td>
+        <td>{% if p.tags.init_ms %}{{ p.tags.init_ms }}ms{% else %}—{% endif %}</td>
+        <td>{% if p.tags.cold_start_ms %}{{ p.tags.cold_start_ms }}ms{% else %}—{% endif %}</td>
+        <td class="status-{{ p.status }}">{{ p.status }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No processes recorded yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

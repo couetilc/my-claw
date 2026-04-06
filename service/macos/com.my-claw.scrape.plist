@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.my-claw.scrape</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/connorcouetil/repos/my-claw</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/connorcouetil/repos/my-claw/run.sh</string>
+        <string>/Users/connorcouetil/.local/bin/uv</string>
+        <string>run</string>
+        <string>python</string>
+        <string>manage.py</string>
+        <string>scrape_events</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>21600</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/connorcouetil/repos/my-claw/logs/scrape.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/connorcouetil/repos/my-claw/logs/scrape.err</string>
+</dict>
+</plist>

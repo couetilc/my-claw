@@ -1,0 +1,13 @@
+[Unit]
+Description=my-claw web server
+Requires=my-claw-web.socket
+After=my-claw-web.socket network-online.target
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/my-claw
+ExecStart=/opt/my-claw/run.sh uv run uvicorn my_claw.asgi:application --fd 0
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

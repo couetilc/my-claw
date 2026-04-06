@@ -23,3 +23,7 @@ staticfiles/
 
 # Docker
 docker-compose.override.yml
+data/
+
+# Logs
+logs/

@@ -1,0 +1,23 @@
+{% extends "events/base.html" %}
+{% block title %}Events — my-claw{% endblock %}
+{% block content %}
+<h1>Events at Spot Tavern</h1>
+{% for event in events %}
+<div class="event-card">
+    {% if event.image_url %}<img class="event-img" src="{{ event.image_url }}" alt="{{ event.title }}" loading="lazy">{% endif %}
+    <h2><a href="{% url 'event-detail' event.slug %}">{{ event.title }}</a></h2>
+    <div class="meta">
+        {{ event.date|date:"l, F j, Y" }}
+        {% if event.start_time %} &middot; {{ event.start_time|time:"g:i A" }}{% endif %}
+        {% if event.end_time %} – {{ event.end_time|time:"g:i A" }}{% endif %}
+    </div>
+    <div class="desc">{{ event.description|truncatewords:40 }}</div>
+    <div class="links" style="margin-top: 0.5rem;">
+        {% if event.ics_url %}<a href="{{ event.ics_url }}">iCal</a>{% endif %}
+        <a href="{{ event.event_url }}">Original</a>
+    </div>
+</div>
+{% empty %}
+<p>No events yet. Run <code>manage.py scrape_events</code> to fetch them.</p>
+{% endfor %}
+{% endblock %}
